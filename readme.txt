@@ -6,7 +6,7 @@ License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Requires at least: 6.0
 Requires PHP: 8.0
-Stable tag: 2.2.0
+Stable tag: 2.3.0
 Tags: deepl, translating, secure
 Tested up to: 7.0
 
@@ -123,6 +123,13 @@ Response:
 * `yard::deepl/disable_cache_metabox_post_types` — Deprecated. Use `yard::deepl/cache_metabox_post_types` instead.
 
 == Changelog ==
+
+= 2.3.0: Nov 30, 2026 =
+
+* Change: the translation cache admin column is now opt-in. Enable it on the settings page.
+* Change: the translation cache column is more compact, with the shorter label "Cache".
+* Chore: add automated WordPress.org deploys and dependency updates.
+* Fix: ship the prefixed dependencies, including the missing PHP-DI files.
 
 = 2.2.0: Nov 06, 2026 =
 
