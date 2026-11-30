@@ -1,13 +1,13 @@
 name: Format PHP
 
+# Runs on pull requests rather than on main: the rulesets on main require signed commits and a
+# pull request, so github-actions[bot] cannot push there. PR branches are not covered by them,
+# and the fixes reach main with the (signed) merge.
 on:
-  push:
-    branches:
-      - main
+  pull_request:
     paths:
       - '**.php'
       - 'phpcs.xml'
-  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -19,11 +19,15 @@ permissions:
 jobs:
   phpcbf:
     name: phpcbf
+    # Fork PRs only get a read-only token, and Dependabot PRs are handled by their own workflows.
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.user.login != 'dependabot[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - name: Check out Git repository
         uses: actions/checkout@v5
+        with:
+          ref: ${{ github.head_ref }}
 
       - name: Set up PHP
         uses: shivammathur/setup-php@v2
