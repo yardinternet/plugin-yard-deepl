@@ -39,7 +39,11 @@ jobs:
       - name: Rebuild vendor-prefixed
         run: |
           rm -rf vendor-prefixed
-          composer install --no-interaction --prefer-dist
+          # Strauss bundles Composer 2.8.3, which rejects the format of the GitHub token that setup-php
+          # configures ("contains invalid characters"). Install with the token, then run the
+          # post-install scripts (Strauss) with an empty Composer home; Strauss needs no GitHub access.
+          composer install --no-interaction --prefer-dist --no-scripts
+          env -u COMPOSER_AUTH COMPOSER_HOME="$RUNNER_TEMP/composer-home" composer run-script post-install-cmd
           if [ ! -f vendor-prefixed/autoload.php ]; then
             echo "::error::vendor-prefixed/autoload.php was not generated."
             exit 1
