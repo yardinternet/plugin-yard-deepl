@@ -33,7 +33,12 @@ jobs:
           PLUGIN_VERSION=$(grep -m1 -E '^\s*\*\s*Version:' yard-deepl.php | awk '{print $NF}' | tr -d '\r')
           STABLE_TAG=$(grep -m1 -E '^Stable tag:' readme.txt | awk '{print $NF}' | tr -d '\r')
           README_STABLE_TAG=$(grep -m1 -E '^Stable tag:' README.md | awk '{print $NF}' | tr -d '\r')
-          echo "Plugin header: $PLUGIN_VERSION, readme.txt stable tag: $STABLE_TAG, README.md stable tag: $README_STABLE_TAG, ref: $GITHUB_REF_NAME"
+          CONST_VERSION=$(sed -nE "s/^define\( *'YDPL_VERSION', *'([^']+)'.*/\1/p" yard-deepl.php | head -n1)
+          echo "Plugin header: $PLUGIN_VERSION, YDPL_VERSION: $CONST_VERSION, readme.txt stable tag: $STABLE_TAG, README.md stable tag: $README_STABLE_TAG, ref: $GITHUB_REF_NAME"
+          if [ "$PLUGIN_VERSION" != "$CONST_VERSION" ]; then
+            echo "::error::Plugin header Version and YDPL_VERSION must be equal."
+            exit 1
+          fi
           if [ "$PLUGIN_VERSION" != "$STABLE_TAG" ]; then
             echo "::error::Plugin header Version and readme.txt Stable tag must be equal."
             exit 1

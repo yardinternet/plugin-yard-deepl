@@ -22,9 +22,9 @@ flowchart TD
     C3 --> MAIN[("main")]
     D2 --> MAIN
     Y2 --> MAIN
-    MAIN <-->|"push with .php changes /<br/>style: apply phpcbf changes"| F["format-php<br/>runs phpcbf, commits fixes"]
+    Y2 <-->|"PR with .php changes /<br/>style: apply phpcbf changes"| F["format-php<br/>runs phpcbf on the PR, commits fixes"]
 
-    MAIN --> R1["Bump the version<br/>yard-deepl.php, readme.txt, README.md"]
+    MAIN --> R1["Bump the version<br/>yard-deepl.php (header + YDPL_VERSION), readme.txt, README.md"]
 
     subgraph release["Release: you start it"]
         R1 --> R2["Push a tag, e.g. v2.3.0"]
@@ -40,7 +40,7 @@ Anything can land on `main` at any time. Nothing is published until you push a t
 
 1. Make sure `main` has everything you want in the release.
 2. Set the new version in:
-   - `yard-deepl.php`: `Version:`
+   - `yard-deepl.php`: `Version:` and `YDPL_VERSION`
    - `readme.txt`: `Stable tag:`, plus a changelog entry
    - `README.md`: `Stable tag:`, plus a changelog entry
 3. Commit (for example `release: v2.3.0`) and push.
@@ -61,7 +61,7 @@ Anything can land on `main` at any time. Nothing is published until you push a t
 | `composer-lock-diff.yml` | A PR changes `composer.lock` | Comments on the PR which packages changed, from which version to which. |
 | `dependabot-vendor-prefixed.yml` | Dependabot opens a Composer PR (`dependabot/composer/...`) | Rebuilds `vendor-prefixed/` from the new `composer.lock`, drops date-only changes, pushes the result to the PR and merges it. |
 | `dependabot-automerge.yml` | Dependabot opens any other PR (Actions, npm) | Approves and merges the PR right away. Composer PRs are skipped; `dependabot-vendor-prefixed.yml` merges those after the rebuild. |
-| `format-php.yml` | A push to `main` changes a `.php` file or `phpcs.xml` | Runs `phpcbf` and commits the fixes as `style: apply phpcbf changes`. |
+| `format-php.yml` | A pull request (from this repo, not Dependabot) changes a `.php` file or `phpcs.xml` | Runs `phpcbf` and commits the fixes to the PR branch as `style: apply phpcbf changes`. |
 | `wordpress-org-deploy.yml` | A tag is pushed, or a manual run | Checks, builds and publishes the release. See below. |
 
 ### Inside wordpress-org-deploy
@@ -69,7 +69,7 @@ Anything can land on `main` at any time. Nothing is published until you push a t
 The steps run in order. If a check fails, the run stops and nothing is published.
 
 1. **Check out the tag.** The code exactly as it was when tagged, even if `main` has moved on.
-2. **Check the version numbers.** The version in `yard-deepl.php`, the stable tag in `readme.txt` and `README.md`, and the tag name must all be the same. *Stops if they differ.*
+2. **Check the version numbers.** The version in `yard-deepl.php` (header and `YDPL_VERSION`), the stable tag in `readme.txt` and `README.md`, and the tag name must all be the same. *Stops if they differ.*
 3. **Check `vendor-prefixed/`.** Rebuilds it from `composer.lock` and compares it with the committed copy, ignoring the Strauss date lines and the order of the classmap entries. Then puts the committed copy back, so the release ships exactly what is in git. *Stops if out of date.*
 4. **Build assets.** `npm ci` and `npm run build` produce `dist/`.
 5. **Upload to WordPress.org.** The 10up action copies the plugin to SVN, without the files in `.distignore`. *Skipped in a dry run.*
@@ -96,10 +96,10 @@ The plugin loads its Composer dependencies (PHP-DI and its packages) from `vendo
 
 | What happened | Where | How to fix it |
 | --- | --- | --- |
-| Version numbers differ | `wordpress-org-deploy`, step 2 | Make the version the same in the three files and the tag. Delete the wrong tag, commit the fix and tag again. |
+| Version numbers differ | `wordpress-org-deploy`, step 2 | Make the version the same everywhere (`yard-deepl.php` header and `YDPL_VERSION`, `readme.txt`, `README.md`) and in the tag. Delete the wrong tag, commit the fix and tag again. |
 | `vendor-prefixed/` is out of date | `wordpress-org-deploy`, step 3 | Run `composer install` locally, commit `vendor-prefixed/`, then tag again. |
 | A Dependabot Composer PR stays open | `dependabot-vendor-prefixed` | The rebuild or merge failed. Open the failed run to see why. Comment `@dependabot recreate` on the PR to start over. |
-| A `style: apply phpcbf changes` commit appears | `format-php` | Nothing to fix. Pull before you continue working, so you have the formatted code. |
+| A `style: apply phpcbf changes` commit appears on your PR | `format-php` | Nothing to fix. Pull the branch before you continue working, so you have the formatted code. |
 
 To delete a wrong tag before tagging again:
 
