@@ -89,7 +89,7 @@ class SiteOptionsSingleton
 	}
 
 	/**
-	 * @since NEXT
+	 * @since 2.3.0
 	 */
 	public function admin_column_enabled(): bool
 	{
