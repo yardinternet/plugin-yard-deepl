@@ -2,13 +2,12 @@
 /**
  * @license MIT
  *
- * Modified by yardinternet on 08-January-2025 using {@see https://github.com/BrianHenryIE/strauss}.
+ * Modified by yardinternet on 03-December-2026 using {@see https://github.com/BrianHenryIE/strauss}.
  */
 
 namespace YDPL\Vendor_Prefixed\Laravel\SerializableClosure;
 
 use Closure;
-use YDPL\Vendor_Prefixed\Laravel\SerializableClosure\Exceptions\PhpVersionNotSupportedException;
 
 class UnsignedSerializableClosure
 {
@@ -27,10 +26,6 @@ class UnsignedSerializableClosure
      */
     public function __construct(Closure $closure)
     {
-        if (\PHP_VERSION_ID < 70400) {
-            throw new PhpVersionNotSupportedException();
-        }
-
         $this->serializable = new Serializers\Native($closure);
     }
 
@@ -41,10 +36,6 @@ class UnsignedSerializableClosure
      */
     public function __invoke()
     {
-        if (\PHP_VERSION_ID < 70400) {
-            throw new PhpVersionNotSupportedException();
-        }
-
         return call_user_func_array($this->serializable, func_get_args());
     }
 
@@ -55,17 +46,13 @@ class UnsignedSerializableClosure
      */
     public function getClosure()
     {
-        if (\PHP_VERSION_ID < 70400) {
-            throw new PhpVersionNotSupportedException();
-        }
-
         return $this->serializable->getClosure();
     }
 
     /**
      * Get the serializable representation of the closure.
      *
-     * @return array
+     * @return array{serializable: \YDPL\Vendor_Prefixed\Laravel\SerializableClosure\Contracts\Serializable}
      */
     public function __serialize()
     {
@@ -77,7 +64,7 @@ class UnsignedSerializableClosure
     /**
      * Restore the closure after serialization.
      *
-     * @param  array  $data
+     * @param  array{serializable: \YDPL\Vendor_Prefixed\Laravel\SerializableClosure\Contracts\Serializable}  $data
      * @return void
      */
     public function __unserialize($data)

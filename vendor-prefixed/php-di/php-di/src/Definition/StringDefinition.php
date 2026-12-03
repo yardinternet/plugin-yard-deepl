@@ -2,7 +2,7 @@
 /**
  * @license MIT
  *
- * Modified by yardinternet on 08-January-2025 using {@see https://github.com/BrianHenryIE/strauss}.
+ * Modified by yardinternet on 03-December-2026 using {@see https://github.com/BrianHenryIE/strauss}.
  */
 
 declare(strict_types=1);
@@ -70,7 +70,7 @@ class StringDefinition implements Definition, SelfResolvingDefinition
     public static function resolveExpression(
         string $entryName,
         string $expression,
-        ContainerInterface $container
+        ContainerInterface $container,
     ) : string {
         $callback = function (array $matches) use ($entryName, $container) {
             /** @psalm-suppress InvalidCatch */

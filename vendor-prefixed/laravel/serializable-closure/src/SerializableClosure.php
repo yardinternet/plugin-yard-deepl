@@ -2,14 +2,13 @@
 /**
  * @license MIT
  *
- * Modified by yardinternet on 08-January-2025 using {@see https://github.com/BrianHenryIE/strauss}.
+ * Modified by yardinternet on 03-December-2026 using {@see https://github.com/BrianHenryIE/strauss}.
  */
 
 namespace YDPL\Vendor_Prefixed\Laravel\SerializableClosure;
 
 use Closure;
 use YDPL\Vendor_Prefixed\Laravel\SerializableClosure\Exceptions\InvalidSignatureException;
-use YDPL\Vendor_Prefixed\Laravel\SerializableClosure\Exceptions\PhpVersionNotSupportedException;
 use YDPL\Vendor_Prefixed\Laravel\SerializableClosure\Serializers\Signed;
 use YDPL\Vendor_Prefixed\Laravel\SerializableClosure\Signers\Hmac;
 
@@ -30,10 +29,6 @@ class SerializableClosure
      */
     public function __construct(Closure $closure)
     {
-        if (\PHP_VERSION_ID < 70400) {
-            throw new PhpVersionNotSupportedException();
-        }
-
         $this->serializable = Serializers\Signed::$signer
             ? new Serializers\Signed($closure)
             : new Serializers\Native($closure);
@@ -46,10 +41,6 @@ class SerializableClosure
      */
     public function __invoke()
     {
-        if (\PHP_VERSION_ID < 70400) {
-            throw new PhpVersionNotSupportedException();
-        }
-
         return call_user_func_array($this->serializable, func_get_args());
     }
 
@@ -60,10 +51,6 @@ class SerializableClosure
      */
     public function getClosure()
     {
-        if (\PHP_VERSION_ID < 70400) {
-            throw new PhpVersionNotSupportedException();
-        }
-
         return $this->serializable->getClosure();
     }
 
@@ -92,7 +79,7 @@ class SerializableClosure
     }
 
     /**
-     * Sets the serializable closure secret key.
+     * Sets the transformer that should be used when serializing use variables.
      *
      * @param  \Closure|null  $transformer
      * @return void
@@ -103,7 +90,7 @@ class SerializableClosure
     }
 
     /**
-     * Sets the serializable closure secret key.
+     * Sets the resolver that should be used when unserializing use variables.
      *
      * @param  \Closure|null  $resolver
      * @return void
@@ -116,7 +103,7 @@ class SerializableClosure
     /**
      * Get the serializable representation of the closure.
      *
-     * @return array
+     * @return array{serializable: \YDPL\Vendor_Prefixed\Laravel\SerializableClosure\Serializers\Signed|\YDPL\Vendor_Prefixed\Laravel\SerializableClosure\Contracts\Serializable}
      */
     public function __serialize()
     {
@@ -128,7 +115,7 @@ class SerializableClosure
     /**
      * Restore the closure after serialization.
      *
-     * @param  array  $data
+     * @param  array{serializable: \YDPL\Vendor_Prefixed\Laravel\SerializableClosure\Serializers\Signed|\YDPL\Vendor_Prefixed\Laravel\SerializableClosure\Contracts\Serializable}  $data
      * @return void
      *
      * @throws \YDPL\Vendor_Prefixed\Laravel\SerializableClosure\Exceptions\InvalidSignatureException

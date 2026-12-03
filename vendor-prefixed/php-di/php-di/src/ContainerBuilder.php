@@ -2,7 +2,7 @@
 /**
  * @license MIT
  *
- * Modified by yardinternet on 08-January-2025 using {@see https://github.com/BrianHenryIE/strauss}.
+ * Modified by yardinternet on 03-December-2026 using {@see https://github.com/BrianHenryIE/strauss}.
  */
 
 declare(strict_types=1);
@@ -18,6 +18,7 @@ use YDPL\Vendor_Prefixed\DI\Definition\Source\NoAutowiring;
 use YDPL\Vendor_Prefixed\DI\Definition\Source\ReflectionBasedAutowiring;
 use YDPL\Vendor_Prefixed\DI\Definition\Source\SourceCache;
 use YDPL\Vendor_Prefixed\DI\Definition\Source\SourceChain;
+use YDPL\Vendor_Prefixed\DI\Proxy\NativeProxyFactory;
 use YDPL\Vendor_Prefixed\DI\Proxy\ProxyFactory;
 use InvalidArgumentException;
 use YDPL\Vendor_Prefixed\Psr\Container\ContainerInterface;
@@ -138,7 +139,9 @@ class ContainerBuilder
             $source = new SourceCache($source, $this->sourceCacheNamespace);
         }
 
-        $proxyFactory = new ProxyFactory($this->proxyDirectory);
+        $proxyFactory = (\PHP_VERSION_ID >= 80400)
+            ? new NativeProxyFactory()
+            : new ProxyFactory($this->proxyDirectory);
 
         $this->locked = true;
 
@@ -187,7 +190,7 @@ class ContainerBuilder
     public function enableCompilation(
         string $directory,
         string $containerClass = 'CompiledContainer',
-        string $containerParentClass = CompiledContainer::class
+        string $containerParentClass = CompiledContainer::class,
     ) : self {
         $this->ensureNotLocked();
 

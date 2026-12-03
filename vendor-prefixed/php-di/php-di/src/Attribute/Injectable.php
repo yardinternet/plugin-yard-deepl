@@ -2,7 +2,7 @@
 /**
  * @license MIT
  *
- * Modified by yardinternet on 10-November-2026 using {@see https://github.com/BrianHenryIE/strauss}.
+ * Modified by yardinternet on 03-December-2026 using {@see https://github.com/BrianHenryIE/strauss}.
  */
 
 declare(strict_types=1);
@@ -22,7 +22,7 @@ use Attribute;
  * @author Matthieu Napoli <matthieu@mnapoli.fr>
  */
 #[Attribute(Attribute::TARGET_CLASS)]
-final class Injectable
+class Injectable
 {
     /**
      * @param bool|null $lazy Should the object be lazy-loaded.
@@ -32,7 +32,7 @@ final class Injectable
     ) {
     }
 
-    public function isLazy() : bool|null
+    public function isLazy() : ?bool
     {
         return $this->lazy;
     }
