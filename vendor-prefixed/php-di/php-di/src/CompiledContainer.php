@@ -2,7 +2,7 @@
 /**
  * @license MIT
  *
- * Modified by yardinternet on 08-January-2025 using {@see https://github.com/BrianHenryIE/strauss}.
+ * Modified by yardinternet on 03-December-2026 using {@see https://github.com/BrianHenryIE/strauss}.
  */
 
 declare(strict_types=1);
@@ -51,7 +51,7 @@ abstract class CompiledContainer extends Container
         if ($method !== null) {
             // Check if we are already getting this entry -> circular dependency
             if (isset($this->entriesBeingResolved[$id])) {
-                $idList = implode(" -> ", [...array_keys($this->entriesBeingResolved), $id]);
+                $idList = implode(' -> ', [...array_keys($this->entriesBeingResolved), $id]);
                 throw new DependencyException("Circular dependency detected while trying to resolve entry '$id': Dependencies: " . $idList);
             }
             $this->entriesBeingResolved[$id] = true;

@@ -2,7 +2,7 @@
 /**
  * @license MIT
  *
- * Modified by yardinternet on 08-January-2025 using {@see https://github.com/BrianHenryIE/strauss}.
+ * Modified by yardinternet on 03-December-2026 using {@see https://github.com/BrianHenryIE/strauss}.
  */
 
 declare(strict_types=1);
@@ -23,7 +23,9 @@ use YDPL\Vendor_Prefixed\DI\Definition\Source\ReflectionBasedAutowiring;
 use YDPL\Vendor_Prefixed\DI\Definition\Source\SourceChain;
 use YDPL\Vendor_Prefixed\DI\Definition\ValueDefinition;
 use YDPL\Vendor_Prefixed\DI\Invoker\DefinitionParameterResolver;
+use YDPL\Vendor_Prefixed\DI\Proxy\NativeProxyFactory;
 use YDPL\Vendor_Prefixed\DI\Proxy\ProxyFactory;
+use YDPL\Vendor_Prefixed\DI\Proxy\ProxyFactoryInterface;
 use InvalidArgumentException;
 use YDPL\Vendor_Prefixed\Invoker\Invoker;
 use YDPL\Vendor_Prefixed\Invoker\InvokerInterface;
@@ -71,10 +73,10 @@ class Container implements ContainerInterface, FactoryInterface, InvokerInterfac
      */
     protected ContainerInterface $delegateContainer;
 
-    protected ProxyFactory $proxyFactory;
+    protected ProxyFactoryInterface $proxyFactory;
 
     public static function create(
-        array $definitions
+        array $definitions,
     ) : static {
         $source = new SourceChain([new ReflectionBasedAutowiring]);
         $source->setMutableDefinitionSource(new DefinitionArray($definitions, new ReflectionBasedAutowiring));
@@ -94,8 +96,8 @@ class Container implements ContainerInterface, FactoryInterface, InvokerInterfac
      */
     public function __construct(
         array|MutableDefinitionSource $definitions = [],
-        ?ProxyFactory $proxyFactory = null,
-        ?ContainerInterface $wrapperContainer = null
+        ?ProxyFactoryInterface $proxyFactory = null,
+        ?ContainerInterface $wrapperContainer = null,
     ) {
         if (is_array($definitions)) {
             $this->definitionSource = $this->createDefaultDefinitionSource($definitions);
@@ -104,7 +106,11 @@ class Container implements ContainerInterface, FactoryInterface, InvokerInterfac
         }
 
         $this->delegateContainer = $wrapperContainer ?: $this;
-        $this->proxyFactory = $proxyFactory ?: new ProxyFactory;
+
+        if ($proxyFactory === null) {
+            $proxyFactory = (\PHP_VERSION_ID >= 80400) ? new NativeProxyFactory : new ProxyFactory;
+        }
+        $this->proxyFactory = $proxyFactory;
         $this->definitionResolver = new ResolverDispatcher($this->delegateContainer, $this->proxyFactory);
 
         // Auto-register the container
@@ -349,7 +355,7 @@ class Container implements ContainerInterface, FactoryInterface, InvokerInterfac
 
         // Check if we are already getting this entry -> circular dependency
         if (isset($this->entriesBeingResolved[$entryName])) {
-            $entryList = implode(" -> ", [...array_keys($this->entriesBeingResolved), $entryName]);
+            $entryList = implode(' -> ', [...array_keys($this->entriesBeingResolved), $entryName]);
             throw new DependencyException("Circular dependency detected while trying to resolve entry '$entryName': Dependencies: " . $entryList);
         }
         $this->entriesBeingResolved[$entryName] = true;

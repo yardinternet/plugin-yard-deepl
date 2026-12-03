@@ -2,7 +2,7 @@
 /**
  * @license MIT
  *
- * Modified by yardinternet on 08-January-2025 using {@see https://github.com/BrianHenryIE/strauss}.
+ * Modified by yardinternet on 03-December-2026 using {@see https://github.com/BrianHenryIE/strauss}.
  */
 
 declare(strict_types=1);
@@ -26,14 +26,14 @@ use ReflectionNamedType;
 class FactoryParameterResolver implements ParameterResolver
 {
     public function __construct(
-        private ContainerInterface $container
+        private ContainerInterface $container,
     ) {
     }
 
     public function getParameters(
         ReflectionFunctionAbstract $reflection,
         array $providedParameters,
-        array $resolvedParameters
+        array $resolvedParameters,
     ) : array {
         $parameters = $reflection->getParameters();
 

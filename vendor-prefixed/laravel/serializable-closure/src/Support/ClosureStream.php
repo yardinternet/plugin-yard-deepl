@@ -2,7 +2,7 @@
 /**
  * @license MIT
  *
- * Modified by yardinternet on 08-January-2025 using {@see https://github.com/BrianHenryIE/strauss}.
+ * Modified by yardinternet on 03-December-2026 using {@see https://github.com/BrianHenryIE/strauss}.
  */
 
 namespace YDPL\Vendor_Prefixed\Laravel\SerializableClosure\Support;
@@ -12,6 +12,8 @@ class ClosureStream
 {
     /**
      * The stream protocol.
+     *
+     * @var string
      */
     const STREAM_PROTO = 'laravel-serializable-closure';
 

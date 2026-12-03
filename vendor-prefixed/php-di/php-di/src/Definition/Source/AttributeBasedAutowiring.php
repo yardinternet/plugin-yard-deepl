@@ -2,7 +2,7 @@
 /**
  * @license MIT
  *
- * Modified by yardinternet on 10-November-2026 using {@see https://github.com/BrianHenryIE/strauss}.
+ * Modified by yardinternet on 03-December-2026 using {@see https://github.com/BrianHenryIE/strauss}.
  */
 
 declare(strict_types=1);
@@ -36,7 +36,7 @@ class AttributeBasedAutowiring implements DefinitionSource, Autowiring
     /**
      * @throws InvalidAttribute
      */
-    public function autowire(string $name, ?ObjectDefinition $definition = null) : ObjectDefinition|null
+    public function autowire(string $name, ?ObjectDefinition $definition = null) : ?ObjectDefinition
     {
         $className = $definition ? $definition->getClassName() : $name;
 
@@ -63,7 +63,7 @@ class AttributeBasedAutowiring implements DefinitionSource, Autowiring
      * @throws InvalidAttribute
      * @throws InvalidArgumentException The class doesn't exist
      */
-    public function getDefinition(string $name) : ObjectDefinition|null
+    public function getDefinition(string $name) : ?ObjectDefinition
     {
         return $this->autowire($name);
     }

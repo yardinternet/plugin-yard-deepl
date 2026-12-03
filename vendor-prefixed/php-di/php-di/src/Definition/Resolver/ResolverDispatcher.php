@@ -2,7 +2,7 @@
 /**
  * @license MIT
  *
- * Modified by yardinternet on 08-January-2025 using {@see https://github.com/BrianHenryIE/strauss}.
+ * Modified by yardinternet on 03-December-2026 using {@see https://github.com/BrianHenryIE/strauss}.
  */
 
 declare(strict_types=1);
@@ -18,7 +18,7 @@ use YDPL\Vendor_Prefixed\DI\Definition\FactoryDefinition;
 use YDPL\Vendor_Prefixed\DI\Definition\InstanceDefinition;
 use YDPL\Vendor_Prefixed\DI\Definition\ObjectDefinition;
 use YDPL\Vendor_Prefixed\DI\Definition\SelfResolvingDefinition;
-use YDPL\Vendor_Prefixed\DI\Proxy\ProxyFactory;
+use YDPL\Vendor_Prefixed\DI\Proxy\ProxyFactoryInterface;
 use YDPL\Vendor_Prefixed\Psr\Container\ContainerInterface;
 
 /**
@@ -28,6 +28,8 @@ use YDPL\Vendor_Prefixed\Psr\Container\ContainerInterface;
  *
  * @since 5.0
  * @author Matthieu Napoli <matthieu@mnapoli.fr>
+ *
+ * @psalm-suppress MissingTemplateParam
  */
 class ResolverDispatcher implements DefinitionResolver
 {
@@ -40,7 +42,7 @@ class ResolverDispatcher implements DefinitionResolver
 
     public function __construct(
         private ContainerInterface $container,
-        private ProxyFactory $proxyFactory,
+        private ProxyFactoryInterface $proxyFactory,
     ) {
     }
 

@@ -2,7 +2,7 @@
 /**
  * @license MIT
  *
- * Modified by yardinternet on 08-January-2025 using {@see https://github.com/BrianHenryIE/strauss}.
+ * Modified by yardinternet on 03-December-2026 using {@see https://github.com/BrianHenryIE/strauss}.
  */
 
 namespace YDPL\Vendor_Prefixed\Laravel\SerializableClosure\Serializers;
@@ -62,6 +62,8 @@ class Signed implements Serializable
      * Get the serializable representation of the closure.
      *
      * @return array
+     *
+     * @throws \YDPL\Vendor_Prefixed\Laravel\SerializableClosure\Exceptions\MissingSecretKeyException
      */
     public function __serialize()
     {
@@ -77,14 +79,19 @@ class Signed implements Serializable
     /**
      * Restore the closure after serialization.
      *
-     * @param  array  $signature
+     * @param  array{serializable: string, hash: string}  $signature
      * @return void
      *
      * @throws \YDPL\Vendor_Prefixed\Laravel\SerializableClosure\Exceptions\InvalidSignatureException
+     * @throws \YDPL\Vendor_Prefixed\Laravel\SerializableClosure\Exceptions\MissingSecretKeyException
      */
     public function __unserialize($signature)
     {
-        if (static::$signer && ! static::$signer->verify($signature)) {
+        if (! static::$signer) {
+            throw new MissingSecretKeyException();
+        }
+
+        if (! static::$signer->verify($signature)) {
             throw new InvalidSignatureException();
         }
 

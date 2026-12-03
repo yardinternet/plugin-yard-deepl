@@ -2,7 +2,7 @@
 /**
  * @license MIT
  *
- * Modified by yardinternet on 08-January-2025 using {@see https://github.com/BrianHenryIE/strauss}.
+ * Modified by yardinternet on 03-December-2026 using {@see https://github.com/BrianHenryIE/strauss}.
  */
 
 declare(strict_types=1);
@@ -28,7 +28,7 @@ class ArrayResolver implements DefinitionResolver
      * @param DefinitionResolver $definitionResolver Used to resolve nested definitions.
      */
     public function __construct(
-        private DefinitionResolver $definitionResolver
+        private DefinitionResolver $definitionResolver,
     ) {
     }
 

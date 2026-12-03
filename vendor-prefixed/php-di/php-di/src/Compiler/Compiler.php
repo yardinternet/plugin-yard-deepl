@@ -2,7 +2,7 @@
 /**
  * @license MIT
  *
- * Modified by yardinternet on 08-January-2025 using {@see https://github.com/BrianHenryIE/strauss}.
+ * Modified by yardinternet on 03-December-2026 using {@see https://github.com/BrianHenryIE/strauss}.
  */
 
 declare(strict_types=1);
@@ -22,7 +22,7 @@ use YDPL\Vendor_Prefixed\DI\Definition\Source\DefinitionSource;
 use YDPL\Vendor_Prefixed\DI\Definition\StringDefinition;
 use YDPL\Vendor_Prefixed\DI\Definition\ValueDefinition;
 use YDPL\Vendor_Prefixed\DI\DependencyException;
-use YDPL\Vendor_Prefixed\DI\Proxy\ProxyFactory;
+use YDPL\Vendor_Prefixed\DI\Proxy\ProxyFactoryInterface;
 use function dirname;
 use function file_put_contents;
 use InvalidArgumentException;
@@ -83,11 +83,11 @@ class Compiler
     private bool $autowiringEnabled;
 
     public function __construct(
-        private ProxyFactory $proxyFactory,
+        private ProxyFactoryInterface $proxyFactory,
     ) {
     }
 
-    public function getProxyFactory() : ProxyFactory
+    public function getProxyFactory() : ProxyFactoryInterface
     {
         return $this->proxyFactory;
     }
@@ -102,7 +102,7 @@ class Compiler
         string $directory,
         string $className,
         string $parentClassName,
-        bool $autowiringEnabled
+        bool $autowiringEnabled,
     ) : string {
         $fileName = rtrim($directory, '/') . '/' . $className . '.php';
 

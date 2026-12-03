@@ -2,7 +2,7 @@
 /**
  * @license MIT
  *
- * Modified by yardinternet on 08-January-2025 using {@see https://github.com/BrianHenryIE/strauss}.
+ * Modified by yardinternet on 03-December-2026 using {@see https://github.com/BrianHenryIE/strauss}.
  */
 
 declare(strict_types=1);
@@ -27,7 +27,7 @@ class EnvironmentVariableResolver implements DefinitionResolver
 
     public function __construct(
         private DefinitionResolver $definitionResolver,
-        $variableReader = null
+        $variableReader = null,
     ) {
         $this->variableReader = $variableReader ?? [$this, 'getEnvVariable'];
     }

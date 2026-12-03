@@ -2,7 +2,7 @@
 /**
  * @license MIT
  *
- * Modified by yardinternet on 08-January-2025 using {@see https://github.com/BrianHenryIE/strauss}.
+ * Modified by yardinternet on 03-December-2026 using {@see https://github.com/BrianHenryIE/strauss}.
  */
 
 declare(strict_types=1);
@@ -147,10 +147,8 @@ class ObjectCreationCompiler
         return <<<STR
                     \$object = \$this->proxyFactory->createProxy(
                         '{$definition->getClassName()}',
-                        function (&\$wrappedObject, \$proxy, \$method, \$params, &\$initializer) {
-                            \$wrappedObject = $subDefinition;
-                            \$initializer = null; // turning off further lazy initialization
-                            return true;
+                        function () {
+                            return $subDefinition;
                         }
                     );
             STR;
